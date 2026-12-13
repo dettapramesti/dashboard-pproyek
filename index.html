@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Proyek</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true });
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<div class="flex min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="w-60 bg-slate-900 text-slate-200 p-4 space-y-1">
+    <h1 class="text-xl font-bold mb-6 text-white">📊 Nama Proyek</h1>
+    <button onclick="show('overview')" class="menu w-full text-left px-3 py-2 rounded hover:bg-slate-700">Overview</button>
+    <button onclick="show('psd')" class="menu w-full text-left px-3 py-2 rounded hover:bg-slate-700">PSD</button>
+    <button onclick="show('mvp')" class="menu w-full text-left px-3 py-2 rounded hover:bg-slate-700">MVP</button>
+    <button onclick="show('architecture')" class="menu w-full text-left px-3 py-2 rounded hover:bg-slate-700">Architecture</button>
+    <button onclick="show('security')" class="menu w-full text-left px-3 py-2 rounded hover:bg-slate-700">Security</button>
+    <button onclick="show('design')" class="menu w-full text-left px-3 py-2 rounded hover:bg-slate-700">Design UI/UX</button>
+  </aside>
+
+  <!-- KONTEN -->
+  <main class="flex-1 p-8">
+
+    <section id="overview" class="page">
+      <h2 class="text-2xl font-bold mb-4">Overview</h2>
+      <div class="grid grid-cols-3 gap-4">
+        <div class="bg-white p-4 rounded shadow"><p class="text-sm text-slate-500">Status</p><p class="text-xl font-bold">In Progress</p></div>
+        <div class="bg-white p-4 rounded shadow"><p class="text-sm text-slate-500">Fitur MVP</p><p class="text-xl font-bold">5</p></div>
+        <div class="bg-white p-4 rounded shadow"><p class="text-sm text-slate-500">Update Terakhir</p><p class="text-xl font-bold">13 Des 2026</p></div>
+      </div>
+    </section>
+
+    <section id="psd" class="page hidden">
+      <h2 class="text-2xl font-bold mb-4">Project Specification Document</h2>
+      <table class="w-full bg-white rounded shadow text-left">
+        <thead class="bg-slate-200"><tr><th class="p-2">ID</th><th class="p-2">Fitur</th><th class="p-2">Prioritas</th><th class="p-2">Status</th></tr></thead>
+        <tbody>
+          <tr class="border-t"><td class="p-2">F-01</td><td class="p-2">Login pengguna</td><td class="p-2">Tinggi</td><td class="p-2">Selesai</td></tr>
+          <tr class="border-t"><td class="p-2">F-02</td><td class="p-2">Dashboard utama</td><td class="p-2">Tinggi</td><td class="p-2">Proses</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="mvp" class="page hidden">
+      <h2 class="text-2xl font-bold mb-4">MVP</h2>
+      <ul class="bg-white p-4 rounded shadow space-y-2">
+        <li><input type="checkbox" checked> Login &amp; registrasi <span class="text-xs bg-red-100 text-red-700 px-2 rounded">Must have</span></li>
+        <li><input type="checkbox"> Dashboard utama <span class="text-xs bg-red-100 text-red-700 px-2 rounded">Must have</span></li>
+        <li><input type="checkbox"> Notifikasi <span class="text-xs bg-yellow-100 text-yellow-700 px-2 rounded">Nice to have</span></li>
+      </ul>
+    </section>
+
+    <section id="architecture" class="page hidden">
+      <h2 class="text-2xl font-bold mb-4">Architecture</h2>
+      <div class="bg-white p-4 rounded shadow">
+        <pre class="mermaid">
+graph LR
+  A[User] --> B[Frontend]
+  B --> C[API Server]
+  C --> D[(Database)]
+        </pre>
+      </div>
+    </section>
+
+    <section id="security" class="page hidden">
+      <h2 class="text-2xl font-bold mb-4">Security</h2>
+      <table class="w-full bg-white rounded shadow text-left">
+        <thead class="bg-slate-200"><tr><th class="p-2">Ancaman</th><th class="p-2">Dampak</th><th class="p-2">Mitigasi</th></tr></thead>
+        <tbody>
+          <tr class="border-t"><td class="p-2">SQL Injection</td><td class="p-2">Data bocor</td><td class="p-2">Prepared statement</td></tr>
+          <tr class="border-t"><td class="p-2">Brute force login</td><td class="p-2">Akun diambil alih</td><td class="p-2">Rate limit + 2FA</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="design" class="page hidden">
+      <h2 class="text-2xl font-bold mb-4">Design UI/UX</h2>
+      <p class="mb-4">Warna utama:</p>
+      <div class="flex gap-2 mb-6">
+        <div class="w-16 h-16 rounded bg-slate-900"></div>
+        <div class="w-16 h-16 rounded bg-blue-600"></div>
+        <div class="w-16 h-16 rounded bg-slate-100 border"></div>
+      </div>
+      <!-- Ganti src dengan link embed Figma kamu -->
+      <iframe class="w-full h-96 rounded shadow bg-white" src="" title="Figma"></iframe>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  }
+</script>
+</body>
+</html>
